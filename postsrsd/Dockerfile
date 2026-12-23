@@ -1,6 +1,6 @@
 FROM ubuntu:noble
 
-RUN apt-get update && apt-get install -y postsrsd
+RUN apt-get update && apt-get upgrade -qy && apt-get install -y postsrsd
 
 ENV SRS_DOMAIN=hpcs.cs.tsukuba.ac.jp
 ENV SRS_SECRET=/etc/postsrsd/secret
