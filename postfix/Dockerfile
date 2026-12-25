@@ -8,7 +8,7 @@ ARG VMAIL_UID=4007
 ARG VMAIL_GID=4007
 ARG OPENDKIM_UID=4008
 ARG OPENDKIM_GID=4008
-RUN apt-get update && apt-get install -qy postfix
+RUN apt-get update && apt-get upgrade -qy && apt-get install -qy postfix
 
 RUN groupadd -g $VMAIL_GID vmail && \
     useradd -u $VMAIL_UID -g vmail -s /bin/false vmail && \
